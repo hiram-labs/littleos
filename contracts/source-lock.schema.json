@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/source-lock.schema.json",
+  "title": "LittleOS source lock manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "created_at", "manifest_url", "manifest_branch",
+    "manifest_revision", "manifest_commit", "projects", "dirty"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "created_at": {"type": "string"},
+    "manifest_url": {"type": "string"},
+    "manifest_branch": {"type": ["string", "null"]},
+    "manifest_revision": {"type": ["string", "null"]},
+    "manifest_commit": {"type": ["string", "null"]},
+    "projects": {
+      "type": "object",
+      "additionalProperties": {"type": ["string", "null"]}
+    },
+    "dirty": {"type": "boolean"}
+  }
+}

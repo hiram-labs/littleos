@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/cli-output/artifacts-list.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifacts"],
+  "properties": {
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["build_id", "device", "android_release", "variant", "created_at", "status", "s3_prefix"],
+        "properties": {
+          "build_id": {"type": "string"},
+          "device": {"type": "string"},
+          "android_release": {"type": ["string", "null"]},
+          "variant": {"type": "string"},
+          "created_at": {"type": "string"},
+          "status": {"type": "string"},
+          "s3_prefix": {"type": "string"}
+        }
+      }
+    }
+  }
+}

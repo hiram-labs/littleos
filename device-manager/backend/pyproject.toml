@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "littleos-device-api"
+version = "0.1.0"
+description = "Local Device Manager API for LittleOS"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.110,<1", "uvicorn[standard]>=0.29,<1"]
+
+[tool.setuptools]
+packages = ["littleos_device_api"]

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/cli-output/device-detect.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["devices"],
+  "properties": {
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["serial", "state", "transport"],
+        "properties": {
+          "serial": {"type": "string"},
+          "state": {"type": "string"},
+          "transport": {"enum": ["usb", "wireless"]},
+          "model": {"type": ["string", "null"]},
+          "product": {"type": ["string", "null"]},
+          "codename": {"type": ["string", "null"]},
+          "android_version": {"type": ["string", "null"]},
+          "fingerprint": {"type": ["string", "null"]},
+          "operable": {"type": "boolean"},
+          "note": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

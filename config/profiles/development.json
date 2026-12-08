@@ -1,0 +1,8 @@
+{
+  "android": {
+    "build_variant": "userdebug"
+  },
+  "build": {
+    "profile": "development"
+  }
+}

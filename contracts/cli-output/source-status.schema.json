@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/cli-output/source-status.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "initialized",
+    "dirty_projects"
+  ],
+  "properties": {
+    "initialized": {
+      "type": "boolean"
+    },
+    "manifest_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "projects": {
+      "type": "object"
+    },
+    "dirty_projects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lock_present": {
+      "type": "boolean"
+    },
+    "drift": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dirty": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LittleOS Device Manager API",
+    "version": "1.0.0",
+    "description": "Local, loopback-only API over the shared LittleOS device service."
+  },
+  "servers": [{"url": "http://127.0.0.1:8765"}],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health",
+        "responses": {"200": {"description": "Service health", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Health"}}}}}
+      }
+    },
+    "/api/v1/devices": {
+      "get": {
+        "operationId": "listDevices",
+        "responses": {"200": {"description": "Connected devices", "content": {"application/json": {"schema": {"type": "object", "properties": {"devices": {"type": "array", "items": {"$ref": "#/components/schemas/Device"}}}, "required": ["devices"]}}}}}
+      }
+    },
+    "/api/v1/devices/{serial}": {
+      "get": {
+        "operationId": "getDevice",
+        "parameters": [{"name": "serial", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "Device detail", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/DeviceDetail"}}}}, "404": {"description": "Not found"}}
+      }
+    },
+    "/api/v1/devices/{serial}/packages": {
+      "get": {
+        "operationId": "listPackages",
+        "parameters": [{"name": "serial", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "filter", "in": "query", "required": false, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "Packages", "content": {"application/json": {"schema": {"type": "object", "properties": {"packages": {"type": "array", "items": {"type": "string"}}}, "required": ["packages"]}}}}}
+      }
+    },
+    "/api/v1/devices/{serial}/packages/install": {
+      "post": {
+        "operationId": "installPackage",
+        "parameters": [{"name": "serial", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}},
+        "responses": {"200": {"description": "Operation result", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Operation"}}}}, "400": {"description": "Invalid request"}, "409": {"description": "Device busy"}}
+      }
+    },
+    "/api/v1/devices/{serial}/packages/uninstall": {
+      "post": {
+        "operationId": "uninstallPackage",
+        "parameters": [{"name": "serial", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "properties": {"package": {"type": "string"}, "confirmation_token": {"type": "string"}}, "required": ["package", "confirmation_token"]}}}},
+        "responses": {"200": {"description": "Operation result", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Operation"}}}}, "400": {"description": "Invalid request"}}
+      }
+    },
+    "/api/v1/devices/{serial}/packages/{package}/launch": {
+      "post": {
+        "operationId": "launchPackage",
+        "parameters": [{"name": "serial", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "package", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "Operation result", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Operation"}}}}}
+      }
+    },
+    "/api/v1/devices/{serial}/packages/{package}/stop": {
+      "post": {
+        "operationId": "stopPackage",
+        "parameters": [{"name": "serial", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "package", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "Operation result", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Operation"}}}}}
+      }
+    },
+    "/api/v1/devices/{serial}/screenshot": {
+      "post": {
+        "operationId": "screenshot",
+        "parameters": [{"name": "serial", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "Screenshot metadata", "content": {"application/json": {"schema": {"type": "object", "properties": {"id": {"type": "string"}, "url": {"type": "string"}}, "required": ["id", "url"]}}}}}
+      }
+    },
+    "/api/v1/devices/{serial}/logs": {
+      "get": {
+        "operationId": "logs",
+        "parameters": [{"name": "serial", "in": "path", "required": true, "schema": {"type": "string"}}, {"name": "package", "in": "query", "required": false, "schema": {"type": "string"}}],
+        "responses": {"200": {"description": "Server-sent event log stream", "content": {"text/event-stream": {"schema": {"type": "string"}}}}}
+      }
+    },
+    "/api/v1/devices/{serial}/reboot": {
+      "post": {
+        "operationId": "reboot",
+        "parameters": [{"name": "serial", "in": "path", "required": true, "schema": {"type": "string"}}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "properties": {"mode": {"type": "string"}, "confirmation_token": {"type": "string"}}, "required": ["confirmation_token"]}}}},
+        "responses": {"200": {"description": "Operation result", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Operation"}}}}}
+      }
+    },
+    "/api/v1/confirmations": {
+      "post": {
+        "operationId": "createConfirmation",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "properties": {"serial": {"type": "string"}, "action": {"type": "string"}, "target": {"type": "string"}}, "required": ["serial", "action"]}}}},
+        "responses": {"200": {"description": "Confirmation token", "content": {"application/json": {"schema": {"type": "object", "properties": {"token": {"type": "string"}, "expires_at": {"type": "string"}}, "required": ["token", "expires_at"]}}}}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionToken": {"type": "apiKey", "in": "header", "name": "X-LittleOS-Token"}
+    },
+    "schemas": {
+      "Health": {"type": "object", "additionalProperties": false, "required": ["status", "version"], "properties": {"status": {"type": "string"}, "version": {"type": "string"}, "devices": {"type": "integer"}}},
+      "Device": {"type": "object", "additionalProperties": false, "required": ["serial", "state", "transport"], "properties": {"serial": {"type": "string"}, "state": {"type": "string"}, "transport": {"type": "string"}, "model": {"type": ["string", "null"]}, "codename": {"type": ["string", "null"]}, "operable": {"type": "boolean"}}},
+      "DeviceDetail": {"type": "object", "additionalProperties": true, "required": ["serial", "state"], "properties": {"serial": {"type": "string"}, "state": {"type": "string"}, "properties": {"type": "object"}, "battery": {"type": "object"}, "storage": {"type": "object"}}},
+      "Operation": {"type": "object", "additionalProperties": false, "required": ["operation_id", "status", "message"], "properties": {"operation_id": {"type": "string"}, "status": {"type": "string"}, "message": {"type": "string"}}}
+    }
+  }
+}

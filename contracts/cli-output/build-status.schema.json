@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/cli-output/build-status.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "build_id",
+    "status",
+    "heartbeat_age_seconds"
+  ],
+  "properties": {
+    "build_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "phase": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mode": {
+      "type": "string"
+    },
+    "heartbeat_age_seconds": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "log_path": {
+      "type": "string"
+    },
+    "record": {
+      "type": "object"
+    }
+  }
+}

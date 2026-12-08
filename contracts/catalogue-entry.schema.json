@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/catalogue-entry.schema.json",
+  "title": "LittleOS artifact catalogue entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "build_id", "project", "device", "android_release",
+    "variant", "created_at", "status", "s3_prefix", "manifest_sha256",
+    "checksums_sha256", "artifact_count", "total_bytes"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "build_id": {"type": "string"},
+    "project": {"type": "string"},
+    "device": {"type": "string"},
+    "android_release": {"type": ["string", "null"]},
+    "variant": {"type": "string"},
+    "created_at": {"type": "string"},
+    "status": {"const": "published"},
+    "s3_prefix": {"type": "string"},
+    "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "checksums_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact_count": {"type": "integer", "minimum": 0},
+    "total_bytes": {"type": "integer", "minimum": 0},
+    "release_signed": {"type": "boolean"},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}

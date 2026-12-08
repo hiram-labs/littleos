@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/device-profile.schema.json",
+  "title": "LittleOS device profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "name", "codename"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "name": {"type": ["string", "null"], "minLength": 1},
+    "codename": {"type": ["string", "null"], "minLength": 1},
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lunch_target", "product"],
+      "properties": {
+        "lunch_target": {"type": ["string", "null"]},
+        "product": {"type": ["string", "null"]}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device_tree", "kernel"],
+      "properties": {
+        "device_tree": {"$ref": "#/$defs/sourceRef"},
+        "kernel": {"$ref": "#/$defs/sourceRef"}
+      }
+    },
+    "vendor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["packages"],
+      "properties": {
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "url", "version", "sha256", "license"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "url": {"type": ["string", "null"]},
+              "version": {"type": ["string", "null"]},
+              "sha256": {"type": ["string", "null"]},
+              "extract_script": {"type": ["string", "null"]},
+              "license": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "firmware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_version", "verification"],
+      "properties": {
+        "required_version": {"type": ["string", "null"]},
+        "verification": {"type": ["string", "null"]}
+      }
+    },
+    "partitions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layout", "slots", "dynamic_partitions", "mappings"],
+      "properties": {
+        "layout": {"type": ["string", "null"], "enum": ["a-only", "a/b", "virtual-ab", null]},
+        "slots": {"type": ["array", "null"], "items": {"type": "string"}},
+        "dynamic_partitions": {"type": ["array", "null"], "items": {"type": "string"}},
+        "mappings": {"type": ["object", "null"], "additionalProperties": {"type": "string"}}
+      }
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "partition", "slot", "required"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "partition": {"type": ["string", "null"]},
+          "slot": {"type": ["string", "null"]},
+          "required": {"type": "boolean"}
+        }
+      }
+    },
+    "unlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "prerequisites", "warning", "command"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "prerequisites": {"type": "array", "items": {"type": "string"}},
+        "warning": {"type": "string"},
+        "command": {"type": ["string", "null"]}
+      }
+    },
+    "flash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "steps", "reboot_after"],
+      "properties": {
+        "strategy": {"type": ["string", "null"], "enum": ["fastboot", "fastbootd", "custom", null]},
+        "reboot_after": {"type": "boolean"},
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "image", "partition", "args"],
+            "properties": {
+              "kind": {"enum": ["flash", "erase", "reboot", "command"]},
+              "image": {"type": ["string", "null"]},
+              "partition": {"type": ["string", "null"]},
+              "args": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected_fingerprint_pattern", "expected_android_version", "checks"],
+      "properties": {
+        "expected_fingerprint_pattern": {"type": ["string", "null"]},
+        "expected_android_version": {"type": ["string", "null"]},
+        "checks": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "factory_restore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "procedure"],
+      "properties": {
+        "available": {"type": "boolean"},
+        "procedure": {"type": ["string", "null"]}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "revision", "path"],
+      "properties": {
+        "url": {"type": ["string", "null"]},
+        "revision": {"type": ["string", "null"]},
+        "path": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

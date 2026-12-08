@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "littleos",
+    "workspace": "./workspace",
+    "timezone": "UTC"
+  },
+  "host": {
+    "supported_os": [
+      "ubuntu-24.04"
+    ],
+    "minimum_python": "3.12",
+    "minimum_ram_gb": 64,
+    "recommended_ram_gb": 128,
+    "minimum_free_disk_gb": 500,
+    "build_jobs": 0,
+    "package_manager": "apt",
+    "packages": [
+      "openjdk-17-jdk",
+      "git",
+      "repo",
+      "curl",
+      "unzip",
+      "zip",
+      "bc",
+      "bison",
+      "build-essential",
+      "flex",
+      "g++-multilib",
+      "gcc-multilib",
+      "gnupg",
+      "gperf",
+      "imagemagick",
+      "lib32ncurses-dev",
+      "lib32readline-dev",
+      "lib32z1-dev",
+      "libc6-dev-i386",
+      "libgl1-mesa-dev",
+      "libncurses-dev",
+      "libssl-dev",
+      "libx11-dev",
+      "libxml2-utils",
+      "lz4",
+      "python3",
+      "rsync",
+      "xz-utils",
+      "zlib1g-dev",
+      "ccache",
+      "adb",
+      "fastboot",
+      "shellcheck"
+    ],
+    "usb_access": {
+      "install_udev_rules": true,
+      "group": "plugdev",
+      "rules_path": "/etc/udev/rules.d/51-android.rules",
+      "vendor_ids": [
+        "18d1"
+      ]
+    },
+    "tools": {
+      "repo": {
+        "version": null,
+        "source": "repo",
+        "url": null,
+        "sha256": null,
+        "package": null,
+        "path": null
+      },
+      "terraform": {
+        "version": "1.10.5",
+        "source": "download",
+        "url": null,
+        "sha256": null,
+        "package": null,
+        "path": null
+      },
+      "adb": {
+        "version": null,
+        "source": "package",
+        "url": null,
+        "sha256": null,
+        "package": "adb",
+        "path": null
+      },
+      "fastboot": {
+        "version": null,
+        "source": "package",
+        "url": null,
+        "sha256": null,
+        "package": "fastboot",
+        "path": null
+      },
+      "aws": {
+        "version": null,
+        "source": "path",
+        "url": null,
+        "sha256": null,
+        "package": null,
+        "path": null
+      }
+    }
+  },
+  "android": {
+    "platform": "aosp",
+    "manifest_url": "https://android.googlesource.com/platform/manifest",
+    "manifest_branch": null,
+    "manifest_revision": null,
+    "release": null,
+    "tag": null,
+    "source_directory": "workspace/android",
+    "build_variant": "userdebug",
+    "ccache": {
+      "enabled": true,
+      "directory": "workspace/cache/ccache",
+      "max_size_gb": 100
+    }
+  },
+  "source": {
+    "strict_verify": true,
+    "sync_retries": 3,
+    "sync_retry_backoff_seconds": 30
+  },
+  "device": {
+    "profile": "device",
+    "serial": null
+  },
+  "cloud": {
+    "provider": "aws",
+    "enabled": false,
+    "region": "eu-west-2",
+    "environment": "development",
+    "instance_type": "m6i.8xlarge",
+    "ami_id": null,
+    "ami_owner": "099720109477",
+    "root_volume_gb": 100,
+    "workspace_volume": {
+      "size_gb": 1000,
+      "type": "gp3",
+      "iops": null,
+      "throughput_mibps": null
+    },
+    "availability_zone": null,
+    "subnet_id": null,
+    "network": {
+      "mode": "create",
+      "egress": "nat_gateway",
+      "s3_gateway_endpoint": true,
+      "vpc_cidr": "10.42.0.0/16",
+      "subnet_cidr": "10.42.10.0/24"
+    },
+    "artifact_bucket": null,
+    "instance_role_name": null,
+    "use_ssm": true,
+    "public_ip": false,
+    "spot": false,
+    "down_mode": "stop",
+    "idle_shutdown_minutes": 60,
+    "budget_monthly_usd": null,
+    "terraform_backend": {
+      "bucket": null,
+      "key": null,
+      "region": null,
+      "kms_key_id": null
+    },
+    "ebs_snapshots": {
+      "enabled": false
+    },
+    "ami_name_filter": "ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*",
+    "budget_notification_email": null
+  },
+  "build": {
+    "profile": "development",
+    "heartbeat_interval_seconds": 30,
+    "heartbeat_stale_seconds": 180,
+    "cancel_grace_seconds": 60,
+    "log_chunk_bytes": 65536
+  },
+  "artifacts": {
+    "prefix": "littleos",
+    "retention_days": 365,
+    "upload_logs": true,
+    "upload_build_metadata": true,
+    "checksum_algorithm": "sha256",
+    "sse": {
+      "type": "s3",
+      "kms_key_id": null
+    },
+    "object_lock": {
+      "enabled": false,
+      "mode": null,
+      "retention_days": null
+    },
+    "multipart_threshold_mb": 64
+  },
+  "signing": {
+    "key_reference": null
+  },
+  "device_manager": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 8765,
+    "allowed_origin": "http://127.0.0.1:5173",
+    "allow_wireless_adb": false,
+    "adb_path": null,
+    "fastboot_path": null,
+    "allowed_apk_directories": [
+      "workspace/apps",
+      "workspace/artifacts"
+    ],
+    "log_retention_days": 7,
+    "screenshot_retention_days": 7,
+    "max_log_buffer_kb": 1024
+  },
+  "apps": {
+    "namespace": "org.littleos",
+    "protected_packages": []
+  },
+  "deployment": {
+    "require_confirmation": true,
+    "allow_bootloader_unlock": false,
+    "allow_data_wipe": false
+  }
+}

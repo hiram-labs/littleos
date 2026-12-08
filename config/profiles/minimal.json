@@ -1,0 +1,14 @@
+{
+  "android": {
+    "build_variant": "userdebug",
+    "ccache": {
+      "enabled": false
+    }
+  },
+  "build": {
+    "profile": "minimal"
+  },
+  "artifacts": {
+    "upload_logs": false
+  }
+}

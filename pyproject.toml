@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "littleos"
+version = "0.1.0"
+description = "LittleOS configuration-driven AOSP build, cloud and device platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = ["jsonschema>=4.20,<5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.6,<0.7", "mypy>=1.10,<2"]
+ui = ["fastapi>=0.110,<1", "uvicorn[standard]>=0.29,<1"]
+
+[project.scripts]
+littleos = "littleos.main:main"
+
+[tool.setuptools]
+package-dir = { "" = "cli" }
+packages = [
+    "littleos",
+    "littleos.commands",
+    "littleos.workflows",
+    "littleos.host",
+    "littleos.source",
+    "littleos.build",
+    "littleos.cloud",
+    "littleos.artifacts",
+    "littleos.device",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["cli", "device-manager/backend", "."]
+filterwarnings = ["error::DeprecationWarning:littleos.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "cli"
+packages = ["littleos"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true

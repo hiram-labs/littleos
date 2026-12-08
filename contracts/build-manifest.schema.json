@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/build-manifest.schema.json",
+  "title": "LittleOS build manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "build_id", "project", "device_codename", "product_target",
+    "android_release", "android_tag", "manifest_revision", "projects",
+    "device_profile_hash", "effective_config_hash", "variant", "profile",
+    "command", "release_signed", "host", "vendor", "artifacts",
+    "started_at", "finished_at", "result", "warnings"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "build_id": {"type": "string"},
+    "project": {"type": "string"},
+    "device_codename": {"type": "string"},
+    "product_target": {"type": "string"},
+    "android_release": {"type": ["string", "null"]},
+    "android_tag": {"type": ["string", "null"]},
+    "manifest_revision": {"type": ["string", "null"]},
+    "projects": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+    "device_profile_hash": {"type": "string"},
+    "effective_config_hash": {"type": "string"},
+    "variant": {"type": "string"},
+    "profile": {"type": "string"},
+    "command": {"type": "array", "items": {"type": "string"}},
+    "release_signed": {"type": "boolean"},
+    "host": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["os", "python"],
+      "properties": {
+        "os": {"type": "string"},
+        "python": {"type": "string"},
+        "ami_id": {"type": ["string", "null"]},
+        "tools": {"type": "object"}
+      }
+    },
+    "vendor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version", "sha256"],
+        "properties": {
+          "name": {"type": "string"},
+          "version": {"type": ["string", "null"]},
+          "sha256": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "size", "sha256"],
+        "properties": {
+          "path": {"type": "string"},
+          "size": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "started_at": {"type": "string"},
+    "finished_at": {"type": "string"},
+    "result": {"enum": ["success", "failure", "cancelled", "interrupted"]},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}

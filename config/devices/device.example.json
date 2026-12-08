@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "name": null,
+  "codename": null,
+  "build": {
+    "lunch_target": null,
+    "product": null
+  },
+  "sources": {
+    "device_tree": {
+      "url": null,
+      "revision": null,
+      "path": null
+    },
+    "kernel": {
+      "url": null,
+      "revision": null,
+      "path": null
+    }
+  },
+  "vendor": {
+    "packages": []
+  },
+  "firmware": {
+    "required_version": null,
+    "verification": null
+  },
+  "partitions": {
+    "layout": null,
+    "slots": null,
+    "dynamic_partitions": null,
+    "mappings": null
+  },
+  "images": [],
+  "unlock": {
+    "enabled": false,
+    "prerequisites": [],
+    "warning": "Unlocking the bootloader erases all user data on the device.",
+    "command": null
+  },
+  "flash": {
+    "strategy": null,
+    "steps": [],
+    "reboot_after": false
+  },
+  "verification": {
+    "expected_fingerprint_pattern": null,
+    "expected_android_version": null,
+    "checks": []
+  },
+  "factory_restore": {
+    "available": false,
+    "procedure": null
+  },
+  "notes": [
+    "Template only. Build needs identity, build recipe and sources; flash needs firmware, partitions, unlock, flash steps, verification and factory restore.",
+    "Record evidence sources and any go/no-go status here."
+  ]
+}

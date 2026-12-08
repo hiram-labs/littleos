@@ -1,0 +1,798 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/project.schema.json",
+  "title": "LittleOS project configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "host",
+    "android",
+    "source",
+    "device",
+    "cloud",
+    "build",
+    "artifacts",
+    "signing",
+    "device_manager",
+    "apps",
+    "deployment"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "workspace",
+        "timezone"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supported_os",
+        "minimum_ram_gb",
+        "recommended_ram_gb",
+        "minimum_free_disk_gb",
+        "build_jobs",
+        "package_manager",
+        "usb_access"
+      ],
+      "properties": {
+        "supported_os": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "minimum_python": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+"
+        },
+        "minimum_ram_gb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recommended_ram_gb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minimum_free_disk_gb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "build_jobs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "package_manager": {
+          "enum": [
+            "apt"
+          ]
+        },
+        "packages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "usb_access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "install_udev_rules",
+            "group"
+          ],
+          "properties": {
+            "install_udev_rules": {
+              "type": "boolean"
+            },
+            "group": {
+              "type": "string"
+            },
+            "rules_path": {
+              "type": "string"
+            },
+            "vendor_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{4}$"
+              }
+            }
+          }
+        },
+        "tools": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "version",
+              "source"
+            ],
+            "properties": {
+              "version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source": {
+                "enum": [
+                  "path",
+                  "download",
+                  "package",
+                  "repo"
+                ]
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "package": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "android": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "manifest_url",
+        "manifest_branch",
+        "manifest_revision",
+        "source_directory",
+        "build_variant",
+        "ccache"
+      ],
+      "properties": {
+        "platform": {
+          "enum": [
+            "aosp"
+          ]
+        },
+        "manifest_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manifest_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_directory": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tag": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_variant": {
+          "enum": [
+            "user",
+            "userdebug",
+            "eng"
+          ]
+        },
+        "ccache": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "directory",
+            "max_size_gb"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "directory": {
+              "type": "string"
+            },
+            "max_size_gb": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strict_verify",
+        "sync_retries",
+        "sync_retry_backoff_seconds"
+      ],
+      "properties": {
+        "strict_verify": {
+          "type": "boolean"
+        },
+        "sync_retries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sync_retry_backoff_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "serial": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "cloud": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "enabled",
+        "region",
+        "environment",
+        "instance_type",
+        "ami_id",
+        "ami_owner",
+        "root_volume_gb",
+        "workspace_volume",
+        "availability_zone",
+        "subnet_id",
+        "network",
+        "artifact_bucket",
+        "instance_role_name",
+        "use_ssm",
+        "public_ip",
+        "spot",
+        "down_mode",
+        "idle_shutdown_minutes",
+        "budget_monthly_usd",
+        "terraform_backend",
+        "ebs_snapshots"
+      ],
+      "properties": {
+        "provider": {
+          "enum": [
+            "aws"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instance_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ami_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ami_owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "root_volume_gb": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workspace_volume": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "size_gb",
+            "type",
+            "iops",
+            "throughput_mibps"
+          ],
+          "properties": {
+            "size_gb": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "type": {
+              "enum": [
+                "gp2",
+                "gp3",
+                "io1",
+                "io2"
+              ]
+            },
+            "iops": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "throughput_mibps": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "availability_zone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subnet_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "egress",
+            "s3_gateway_endpoint"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "create",
+                "existing"
+              ]
+            },
+            "egress": {
+              "enum": [
+                "nat_gateway",
+                "existing"
+              ]
+            },
+            "s3_gateway_endpoint": {
+              "type": "boolean"
+            },
+            "vpc_cidr": {
+              "type": "string"
+            },
+            "subnet_cidr": {
+              "type": "string"
+            }
+          }
+        },
+        "artifact_bucket": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "instance_role_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "use_ssm": {
+          "type": "boolean"
+        },
+        "public_ip": {
+          "type": "boolean"
+        },
+        "spot": {
+          "type": "boolean"
+        },
+        "down_mode": {
+          "enum": [
+            "stop",
+            "terminate"
+          ]
+        },
+        "idle_shutdown_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budget_monthly_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "terraform_backend": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bucket",
+            "key",
+            "region",
+            "kms_key_id"
+          ],
+          "properties": {
+            "bucket": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "key": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "region": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kms_key_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "ebs_snapshots": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "ami_name_filter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "budget_notification_email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "heartbeat_interval_seconds",
+        "heartbeat_stale_seconds",
+        "cancel_grace_seconds",
+        "log_chunk_bytes"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string"
+        },
+        "heartbeat_interval_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "heartbeat_stale_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cancel_grace_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "log_chunk_bytes": {
+          "type": "integer",
+          "minimum": 1024
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retention_days",
+        "upload_logs",
+        "upload_build_metadata",
+        "checksum_algorithm",
+        "sse",
+        "object_lock",
+        "multipart_threshold_mb"
+      ],
+      "properties": {
+        "prefix": {
+          "type": "string"
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "upload_logs": {
+          "type": "boolean"
+        },
+        "upload_build_metadata": {
+          "type": "boolean"
+        },
+        "checksum_algorithm": {
+          "enum": [
+            "sha256"
+          ]
+        },
+        "sse": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "kms_key_id"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "s3",
+                "kms"
+              ]
+            },
+            "kms_key_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "object_lock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "mode",
+            "retention_days"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "mode": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "GOVERNANCE",
+                "COMPLIANCE",
+                null
+              ]
+            },
+            "retention_days": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          }
+        },
+        "multipart_threshold_mb": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "signing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_reference"
+      ],
+      "properties": {
+        "key_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "device_manager": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "host",
+        "port",
+        "allowed_origin",
+        "allow_wireless_adb",
+        "adb_path",
+        "fastboot_path",
+        "allowed_apk_directories",
+        "log_retention_days",
+        "screenshot_retention_days",
+        "max_log_buffer_kb"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "allowed_origin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allow_wireless_adb": {
+          "type": "boolean"
+        },
+        "adb_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fastboot_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allowed_apk_directories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "log_retention_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "screenshot_retention_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_log_buffer_kb": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "apps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "protected_packages"
+      ],
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protected_packages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "require_confirmation",
+        "allow_bootloader_unlock",
+        "allow_data_wipe"
+      ],
+      "properties": {
+        "require_confirmation": {
+          "type": "boolean"
+        },
+        "allow_bootloader_unlock": {
+          "type": "boolean"
+        },
+        "allow_data_wipe": {
+          "type": "boolean"
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

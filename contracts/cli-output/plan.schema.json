@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/cli-output/plan.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["command", "actions"],
+  "properties": {
+    "command": {"type": "string"},
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "mutates"],
+        "properties": {
+          "id": {"type": "string"},
+          "description": {"type": "string"},
+          "mutates": {"type": "boolean"},
+          "preconditions": {"type": "array", "items": {"type": "string"}},
+          "outputs": {"type": "array", "items": {"type": "string"}},
+          "confirm_phrase": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

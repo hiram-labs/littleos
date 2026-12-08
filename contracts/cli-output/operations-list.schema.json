@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/cli-output/operations-list.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operations"],
+  "properties": {
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "command", "status", "started_at"],
+        "properties": {
+          "id": {"type": "string"},
+          "command": {"type": "string"},
+          "status": {"type": "string"},
+          "started_at": {"type": "string"},
+          "finished_at": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/cli-output/cloud-status.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["environment", "region"],
+  "properties": {
+    "environment": {"type": "string"},
+    "region": {"type": "string"},
+    "terraform_outputs": {"type": ["object", "null"]},
+    "instance_state": {"type": ["string", "null"]},
+    "ssm_ready": {"type": "boolean"},
+    "active_build_units": {"type": "array", "items": {"type": "string"}},
+    "idle_shutdown": {"type": ["object", "null"]}
+  }
+}

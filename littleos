@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# Development entrypoint. Prefers the project virtual environment created by
+# `./littleos install`, and otherwise runs the checked-out package directly.
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [[ -x "${root}/.venv/bin/littleos" ]]; then
+  exec "${root}/.venv/bin/littleos" "$@"
+fi
+
+export PYTHONPATH="${root}/cli${PYTHONPATH:+:${PYTHONPATH}}"
+
+if [[ -x "${root}/.venv/bin/python" ]]; then
+  exec "${root}/.venv/bin/python" -m littleos.main "$@"
+fi
+
+exec python3 -m littleos.main "$@"

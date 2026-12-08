@@ -1,0 +1,11 @@
+{
+  "android": {
+    "build_variant": "user"
+  },
+  "source": {
+    "strict_verify": true
+  },
+  "build": {
+    "profile": "production"
+  }
+}

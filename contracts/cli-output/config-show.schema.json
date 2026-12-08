@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/cli-output/config-show.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["config", "layers"],
+  "properties": {
+    "config": {"type": "object"},
+    "layers": {"type": "array", "items": {"type": "string"}}
+  }
+}

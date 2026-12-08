@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/cli-output/host-inspect.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "os",
+    "architecture",
+    "cpu_count"
+  ],
+  "properties": {
+    "os": {
+      "type": "string"
+    },
+    "os_version": {
+      "type": "string"
+    },
+    "architecture": {
+      "type": "string"
+    },
+    "cpu_count": {
+      "type": "integer"
+    },
+    "ram_gb": {
+      "type": "number"
+    },
+    "disk_free_gb": {
+      "type": "number"
+    },
+    "tools": {
+      "type": "object"
+    },
+    "python": {
+      "type": "string"
+    },
+    "inodes_free": {
+      "type": "integer"
+    }
+  }
+}

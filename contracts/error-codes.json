@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": 1,
+  "codes": {
+    "CONFIG_INVALID": {
+      "exit_code": 3,
+      "category": "configuration",
+      "description": "Configuration is structurally or semantically invalid."
+    },
+    "CONFIG_INCOMPLETE": {
+      "exit_code": 3,
+      "category": "configuration",
+      "description": "A required configuration value is missing."
+    },
+    "STATE_VERSION_UNSUPPORTED": {
+      "exit_code": 3,
+      "category": "configuration",
+      "description": "A persisted state file uses an unsupported schema version."
+    },
+    "PATH_NOT_ALLOWED": {
+      "exit_code": 3,
+      "category": "configuration",
+      "description": "A filesystem path is outside the allowed directories."
+    },
+    "HOST_UNSUPPORTED": {
+      "exit_code": 4,
+      "category": "host",
+      "description": "The host OS, architecture or required version is unsupported."
+    },
+    "HOST_DEPENDENCY_MISSING": {
+      "exit_code": 4,
+      "category": "host",
+      "description": "A required host tool or package is missing or unverified."
+    },
+    "HOST_RESOURCES_INSUFFICIENT": {
+      "exit_code": 4,
+      "category": "host",
+      "description": "The host lacks required RAM, disk space or inodes."
+    },
+    "SOURCE_SYNC_FAILED": {
+      "exit_code": 5,
+      "category": "source",
+      "description": "AOSP source synchronisation failed."
+    },
+    "SOURCE_DIRTY": {
+      "exit_code": 5,
+      "category": "source",
+      "description": "The source tree has local modifications."
+    },
+    "VENDOR_RESOURCE_MISSING": {
+      "exit_code": 5,
+      "category": "source",
+      "description": "A required vendor resource is missing or unverified."
+    },
+    "VENDOR_CHECKSUM_MISMATCH": {
+      "exit_code": 5,
+      "category": "source",
+      "description": "A vendor resource failed checksum verification."
+    },
+    "DEVICE_PROFILE_INCOMPLETE": {
+      "exit_code": 6,
+      "category": "build",
+      "description": "The device profile lacks values required for a verified build or flash."
+    },
+    "BUILD_TARGET_UNVERIFIED": {
+      "exit_code": 6,
+      "category": "build",
+      "description": "The build/lunch target is not established from a verified device profile."
+    },
+    "BUILD_FAILED": {
+      "exit_code": 6,
+      "category": "build",
+      "description": "The build command failed."
+    },
+    "BUILD_OUTPUT_MISSING": {
+      "exit_code": 6,
+      "category": "build",
+      "description": "An expected build output is missing."
+    },
+    "BUILD_LOST": {
+      "exit_code": 6,
+      "category": "build",
+      "description": "A build stopped reporting and is not running; it is classified interrupted."
+    },
+    "AWS_AUTH_FAILED": {
+      "exit_code": 7,
+      "category": "cloud",
+      "description": "AWS authentication failed."
+    },
+    "AWS_PERMISSION_DENIED": {
+      "exit_code": 7,
+      "category": "cloud",
+      "description": "AWS denied a required permission."
+    },
+    "TERRAFORM_BACKEND_MISSING": {
+      "exit_code": 7,
+      "category": "cloud",
+      "description": "The Terraform remote state backend is not configured."
+    },
+    "TERRAFORM_PLAN_FAILED": {
+      "exit_code": 7,
+      "category": "cloud",
+      "description": "Terraform init/validate/plan failed."
+    },
+    "CLOUD_INSTANCE_NOT_READY": {
+      "exit_code": 7,
+      "category": "cloud",
+      "description": "The build instance or SSM agent did not become ready."
+    },
+    "CLOUD_QUOTA_INSUFFICIENT": {
+      "exit_code": 7,
+      "category": "cloud",
+      "description": "The AWS service quota is insufficient for the configured instance type."
+    },
+    "CLOUD_BUILD_ACTIVE": {
+      "exit_code": 7,
+      "category": "cloud",
+      "description": "A build unit is active on the cloud instance."
+    },
+    "ARTIFACT_INTEGRITY_FAILED": {
+      "exit_code": 8,
+      "category": "artifact",
+      "description": "An artifact checksum or upload verification failed."
+    },
+    "ARTIFACT_EXISTS": {
+      "exit_code": 8,
+      "category": "artifact",
+      "description": "An artifact build ID already exists and cannot be overwritten."
+    },
+    "DEVICE_NOT_FOUND": {
+      "exit_code": 9,
+      "category": "device",
+      "description": "No matching connected device was found."
+    },
+    "MULTIPLE_DEVICES": {
+      "exit_code": 9,
+      "category": "device",
+      "description": "Multiple devices are connected and no explicit serial was selected."
+    },
+    "DEVICE_MISMATCH": {
+      "exit_code": 9,
+      "category": "device",
+      "description": "The connected device does not match the expected identity."
+    },
+    "DEVICE_BUSY": {
+      "exit_code": 9,
+      "category": "device",
+      "description": "The device is locked by another operation."
+    },
+    "BOOTLOADER_LOCKED": {
+      "exit_code": 9,
+      "category": "device",
+      "description": "The bootloader is locked and the operation requires it unlocked."
+    },
+    "FLASH_PRECONDITION_FAILED": {
+      "exit_code": 9,
+      "category": "device",
+      "description": "A flash precondition failed."
+    },
+    "FLASH_FAILED": {
+      "exit_code": 9,
+      "category": "device",
+      "description": "A flash command failed."
+    },
+    "ADB_COMMAND_FAILED": {
+      "exit_code": 9,
+      "category": "device",
+      "description": "An ADB or Fastboot command failed."
+    },
+    "CONFIRMATION_REQUIRED": {
+      "exit_code": 10,
+      "category": "confirmation",
+      "description": "Explicit confirmation is required and was not provided."
+    },
+    "CONFIRMATION_DECLINED": {
+      "exit_code": 10,
+      "category": "confirmation",
+      "description": "The operator declined the confirmation prompt."
+    },
+    "OPERATION_NOT_FOUND": {
+      "exit_code": 11,
+      "category": "operation",
+      "description": "The operation ID does not exist."
+    },
+    "OPERATION_NOT_RESUMABLE": {
+      "exit_code": 11,
+      "category": "operation",
+      "description": "The operation is not marked resumable."
+    },
+    "INTERNAL_ERROR": {
+      "exit_code": 1,
+      "category": "internal",
+      "description": "An unexpected internal failure occurred."
+    }
+  }
+}

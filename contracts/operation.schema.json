@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/operation.schema.json",
+  "title": "LittleOS operation record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "command", "args", "status", "started_at",
+    "effective_config_hash", "log_path", "resumable"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$"},
+    "command": {"type": "string"},
+    "args": {"type": "array", "items": {"type": "string"}},
+    "status": {
+      "enum": ["pending", "validating", "running", "verifying", "completed", "failed", "cancelled", "interrupted"]
+    },
+    "started_at": {"type": "string"},
+    "finished_at": {"type": ["string", "null"]},
+    "effective_config_hash": {"type": "string"},
+    "inputs": {"type": "object"},
+    "outputs": {"type": "array", "items": {"type": "string"}},
+    "exit_code": {"type": ["integer", "null"]},
+    "log_path": {"type": "string"},
+    "error_code": {"type": ["string", "null"]},
+    "error_message": {"type": ["string", "null"]},
+    "resumable": {"type": "boolean"},
+    "steps": {"type": "array", "items": {"type": "object"}}
+  }
+}

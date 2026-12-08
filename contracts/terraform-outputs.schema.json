@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://littleos.dev/contracts/terraform-outputs.schema.json",
+  "title": "Terraform outputs consumed by the cloud adapter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "instance_id", "instance_type", "ami_id", "availability_zone",
+    "workspace_volume_id", "artifact_bucket", "subnet_id", "security_group_id"
+  ],
+  "properties": {
+    "instance_id": {"type": "string"},
+    "instance_type": {"type": "string"},
+    "ami_id": {"type": "string"},
+    "availability_zone": {"type": "string"},
+    "workspace_volume_id": {"type": "string"},
+    "artifact_bucket": {"type": "string"},
+    "subnet_id": {"type": "string"},
+    "security_group_id": {"type": "string"},
+    "instance_profile_name": {"type": "string"},
+    "state_bucket": {"type": "string"},
+    "nat_gateway_id": {"type": ["string", "null"]}
+  }
+}
